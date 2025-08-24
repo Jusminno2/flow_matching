@@ -89,13 +89,13 @@ def main():
         # dx_t = x_1 - x_0  # u_t(x|x_t)
 
         # choice1 三角関数パス
-        x_t = torch.cos(np.pi * t / 2) * x_0 + torch.sin(np.pi * t / 2) * x_1
-        dx_t = (-np.pi / 2) * torch.sin(np.pi * t / 2) * x_0 + (np.pi / 2) * torch.cos(np.pi * t / 2) * x_1
+        # x_t = torch.cos(np.pi * t / 2) * x_0 + torch.sin(np.pi * t / 2) * x_1
+        # dx_t = (-np.pi / 2) * torch.sin(np.pi * t / 2) * x_0 + (np.pi / 2) * torch.cos(np.pi * t / 2) * x_1
 
         # choice2 指数パス
-        # alpha_t = torch.exp(-5 * t)
-        # x_t = alpha_t * x_0 + (1 - alpha_t) * x_1
-        # dx_t = -5 * alpha_t * (x_0 - x_1)
+        alpha_t = torch.exp(-5 * t)
+        x_t = alpha_t * x_0 + (1 - alpha_t) * x_1
+        dx_t = -5 * alpha_t * (x_0 - x_1)
 
         # choice3 Variance Preserving (VP) パス
         # beta_t = 0.1 + 0.9 * t  # スケジュール
