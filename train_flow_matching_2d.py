@@ -83,8 +83,25 @@ def main():
         # Compute the Conditional Flow Matching objective
         # Check eq. (22) and (23) in the paper: https://arxiv.org/abs/2210.02747
         # where, we set \sigma_{\min} = 0
-        x_t = (1 - t) * x_0 + t * x_1  # \phi_t(x_0)
-        dx_t = x_1 - x_0  # u_t(x|x_t)
+
+        # default 線形パスの実装
+        # x_t = (1 - t) * x_0 + t * x_1  # \phi_t(x_0)
+        # dx_t = x_1 - x_0  # u_t(x|x_t)
+
+        # choice1 三角関数パス
+        x_t = torch.cos(np.pi * t / 2) * x_0 + torch.sin(np.pi * t / 2) * x_1
+        dx_t = (-np.pi / 2) * torch.sin(np.pi * t / 2) * x_0 + (np.pi / 2) * torch.cos(np.pi * t / 2) * x_1
+
+        # choice2 指数パス
+        # alpha_t = torch.exp(-5 * t)
+        # x_t = alpha_t * x_0 + (1 - alpha_t) * x_1
+        # dx_t = -5 * alpha_t * (x_0 - x_1)
+
+        # choice3 Variance Preserving (VP) パス
+        # beta_t = 0.1 + 0.9 * t  # スケジュール
+        # alpha_t = torch.sqrt(1 - beta_t)
+        # x_t = alpha_t * x_1 + torch.sqrt(beta_t) * x_0
+        # dx_t = (-0.5 * beta_t / alpha_t) * x_1 + (0.5 / torch.sqrt(beta_t)) * x_0
 
         optimizer.zero_grad()
         loss = F.mse_loss(flow(x_t=x_t, t=t), dx_t)
